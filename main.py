@@ -52,6 +52,9 @@ def main() -> int:
                 tmp_file.flush()
                 os.fsync(tmp_file.fileno())
             os.replace(tmp_name, OUTPUT_PATH)
+            # mkstemp creates the temp file mode 0600; the grader runs as
+            # another user, so make the output world-readable.
+            os.chmod(OUTPUT_PATH, 0o644)
         except BaseException:
             try:
                 os.unlink(tmp_name)
